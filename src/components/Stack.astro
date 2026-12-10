@@ -1,0 +1,113 @@
+---
+import { stackLayers } from '../data/site';
+const hues = ['#c8ff3d', '#7cc6ff', '#b28cff', '#ffd23d', '#ff8a3d', '#3dffb5'];
+---
+
+<section class="stack" id="stack" aria-labelledby="stack-title" data-stack>
+  <div class="wrap s-grid">
+    <div class="s-copy">
+      <p class="eyebrow">How I build</p>
+      <h2 id="stack-title" class="display s-title" data-split>
+        An app, <span class="serif">exploded.</span>
+      </h2>
+      <p class="s-sub" data-reveal>
+        Every app I ship is the same six layers working together. Hover a layer to see what I reach for.
+      </p>
+
+      <ol class="layers">
+        {stackLayers.map((l, i) => (
+          <li class="layer" data-layer={i} style={`--lh:${hues[i]}`} tabindex="0" data-reveal>
+            <div class="l-top">
+              <span class="l-no mono">L{i + 1}</span>
+              <h3 class="l-name">{l.name}</h3>
+            </div>
+            <ul class="l-items">
+              {l.items.map((it) => <li class="chip">{it}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="s-visual" aria-hidden="true">
+      <div class="slabs" data-slabs>
+        {stackLayers.map((l, i) => (
+          <div class="slab" data-slab={i} style={`--i:${stackLayers.length - 1 - i};--lh:${hues[i]}`}>
+            <span class="slab-label">{l.name}</span>
+            <span class="slab-grid"></span>
+          </div>
+        )).reverse()}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack { padding: 8rem 0; overflow: clip; }
+  .s-grid { display: grid; gap: 4rem; }
+  @media (min-width: 1024px) { .s-grid { grid-template-columns: 1fr 1fr; align-items: center; } }
+  .s-title { font-size: clamp(3rem, 7.5vw, 7rem); margin: 1.5rem 0; }
+  .s-title .serif { color: var(--accent-ink); }
+  .s-sub { color: var(--muted); max-width: 30rem; font-size: 1.1rem; line-height: 1.55; margin: 0 0 3rem; }
+
+  .layers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .layer {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+    cursor: default;
+    outline: none;
+  }
+  .l-top { display: flex; align-items: baseline; gap: 1rem; }
+  .l-no { color: var(--muted); transition: color 0.3s; }
+  .l-name { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; letter-spacing: -0.03em; transition: color 0.3s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .l-items { list-style: none; padding: 0; margin: 0.8rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .layer.on .l-no, .layer:focus-visible .l-no { color: var(--lh); }
+  .layer.on .l-name, .layer:focus-visible .l-name { transform: translateX(0.5rem); }
+  .layer.on .chip { border-color: color-mix(in srgb, var(--lh) 50%, transparent); color: var(--fg); }
+
+  .s-visual { display: grid; place-items: center; min-height: 26rem; perspective: 1600px; order: -1; }
+  @media (min-width: 1024px) { .s-visual { order: 0; position: sticky; top: 10vh; height: 80vh; } }
+  .slabs {
+    position: relative;
+    width: min(22rem, 70vw);
+    aspect-ratio: 1 / 1.6;
+    transform-style: preserve-3d;
+    transform: rotateX(58deg) rotateZ(-38deg);
+  }
+  .slab {
+    position: absolute;
+    inset: 0;
+    border-radius: 2rem;
+    border: 1px solid color-mix(in srgb, var(--lh) 60%, transparent);
+    background: color-mix(in srgb, var(--lh) 9%, color-mix(in srgb, var(--bg) 85%, transparent));
+    backdrop-filter: blur(4px);
+    transform: translateZ(calc(var(--i) * var(--gap, 1.6rem)));
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s, box-shadow 0.4s;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1);
+  }
+  .slab-grid {
+    position: absolute;
+    inset: 1.2rem;
+    border-radius: 1.2rem;
+    background-image: linear-gradient(color-mix(in srgb, var(--lh) 25%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--lh) 25%, transparent) 1px, transparent 1px);
+    background-size: 1.6rem 1.6rem;
+    opacity: 0.5;
+  }
+  .slab-label {
+    position: absolute;
+    left: 1.4rem;
+    bottom: 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--lh);
+  }
+  :global([data-theme='light']) .slab-label { color: var(--fg); }
+  .slab.on {
+    background: color-mix(in srgb, var(--lh) 30%, var(--bg));
+    box-shadow: 0 0 60px color-mix(in srgb, var(--lh) 50%, transparent);
+    transform: translateZ(calc(var(--i) * var(--gap, 1.6rem) + 1.5rem));
+  }
+</style>

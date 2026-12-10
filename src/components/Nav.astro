@@ -1,0 +1,155 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const links = [
+  { href: `${base}#work`, label: 'Work' },
+  { href: `${base}#journey`, label: 'Journey' },
+  { href: `${base}#stack`, label: 'Stack' },
+  { href: `${base}#contact`, label: 'Contact' },
+];
+---
+
+<header class="nav" data-nav>
+  <div class="nav-inner">
+    <a href={base} class="logo" aria-label="Arslan Riaz, home" data-magnetic>
+      <span class="mark">AR</span>
+      <span class="logo-meta">
+        <b>Arslan Riaz</b>
+        <em><span class="live"></span>Lahore <time data-clock>--:--</time></em>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} class="nav-link"><span class="nl-clip"><span data-text={l.label}>{l.label}</span></span></a></li>
+        ))}
+      </ul>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Switch colour theme" data-magnetic>
+      <span class="sun-moon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    padding: 1rem 0;
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+    pointer-events: none;
+  }
+  :global(html.nav-hidden) .nav { transform: translateY(-120%); }
+  .nav-inner {
+    width: min(100% - 2rem, 1500px);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    pointer-events: auto;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-right: auto;
+  }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.9rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    font-size: 1.05rem;
+  }
+  .logo-meta { display: none; line-height: 1.15; }
+  .logo-meta b { display: block; font-size: 0.9rem; }
+  .logo-meta em {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .live {
+    width: 6px;
+    height: 6px;
+    border-radius: 9px;
+    background: #3dffb5;
+    box-shadow: 0 0 8px #3dffb5;
+    animation: live 2s infinite;
+  }
+  @keyframes live { 50% { opacity: 0.3; } }
+  @media (min-width: 640px) { .logo-meta { display: block; } }
+
+  nav ul {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.35rem;
+    border-radius: 9999px;
+    list-style: none;
+    margin: 0;
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid var(--line);
+  }
+  .nav-link {
+    display: block;
+    padding: 0.55rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .nl-clip { display: block; overflow: hidden; line-height: 1.25; }
+  .nl-clip > span {
+    display: block;
+    position: relative;
+    transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .nl-clip > span::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    color: var(--accent-ink);
+  }
+  .nav-link:hover .nl-clip > span { transform: translateY(-100%); }
+  @media (max-width: 520px) {
+    nav li:nth-child(3) { display: none; }
+    .nav-link { padding: 0.55rem 0.7rem; font-size: 0.8rem; }
+  }
+
+  .theme {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+    backdrop-filter: blur(14px);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    color: var(--fg);
+  }
+  .sun-moon {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    background: currentColor;
+    box-shadow: inset -0.35rem -0.2rem 0 0 var(--bg);
+    transition: box-shadow 0.5s, transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  :global([data-theme='light']) .sun-moon {
+    box-shadow: inset 0 0 0 0 var(--bg), 0 0 0 3px color-mix(in srgb, currentColor 25%, transparent);
+    transform: rotate(180deg);
+  }
+</style>

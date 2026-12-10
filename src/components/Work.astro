@@ -1,0 +1,182 @@
+---
+import Phone from './Phone.astro';
+import { featured } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const screens = featured.map((p) => p.screen);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="work" id="work" data-work style={`--tint:${featured[0].accent}`}>
+  <div class="wrap work-head">
+    <p class="eyebrow">Selected work</p>
+    <h2 class="display work-title" data-split>
+      Products, <span class="serif">not</span> projects.
+    </h2>
+    <p class="work-intro" data-reveal>
+      Real apps in real hands: wellness hardware, IoT, AI and digital wellbeing. Each one starts with a
+      problem and ends in the store.
+    </p>
+  </div>
+
+  <div class="wrap work-grid">
+    <div class="work-stage" aria-hidden="true">
+      <div class="stage-sticky">
+        <div class="stage-glow"></div>
+        <Phone screens={screens} active={screens[0]} id="work-phone" />
+        <p class="stage-note mono">Illustrative UI</p>
+        <ol class="stage-index">
+          {featured.map((p, i) => <li data-index-item={p.screen}><span>{pad(i + 1)}</span></li>)}
+        </ol>
+      </div>
+    </div>
+
+    <ol class="panels">
+      {featured.map((p, i) => (
+        <li class="panel" data-panel={p.screen} data-accent={p.accent} style={`--pa:${p.accent}`}>
+          <div class="panel-phone" aria-hidden="true">
+            <Phone screens={[p.screen]} active={p.screen} class="mini-phone" />
+          </div>
+          <div class="panel-body">
+            <p class="panel-meta mono">
+              <span class="pn">{pad(i + 1)} / {pad(featured.length)}</span>
+              <span>{p.kicker}</span>
+            </p>
+            <h3 class="display panel-name">{p.name}</h3>
+            <p class="panel-line">{p.oneLiner}</p>
+
+            <div class="panel-cols">
+              <div>
+                <p class="k mono">The problem</p>
+                <p>{p.problem}</p>
+              </div>
+              <div>
+                <p class="k mono">The hard part</p>
+                <p>{p.hardPart}</p>
+              </div>
+            </div>
+
+            <ul class="panel-chips" aria-label="Stack">
+              {p.stack.map((s) => <li class="chip">{s}</li>)}
+            </ul>
+
+            <div class="panel-foot">
+              <a href={`${base}work/${p.slug}/`} class="case-link" data-cursor="Read">
+                <span>Read the case study</span>
+                <span class="arr" aria-hidden="true">→</span>
+              </a>
+              {p.outcome && <span class="outcome"><b>{p.outcome}</b></span>}
+              <span class="ctx mono">{p.context}</span>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .work {
+    position: relative;
+    padding: 8rem 0 4rem;
+    isolation: isolate;
+  }
+  .work::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(60% 40% at 25% 40%, color-mix(in srgb, var(--tint) 14%, transparent), transparent 70%);
+    transition: background 0.8s ease;
+    pointer-events: none;
+  }
+  .work-head { display: grid; gap: 1.5rem; margin-bottom: 4rem; }
+  .work-title { font-size: clamp(3rem, 9vw, 9rem); margin: 0; }
+  .work-title .serif { color: var(--accent-ink); }
+  .work-intro { max-width: 36rem; color: var(--muted); font-size: 1.15rem; line-height: 1.55; margin: 0; }
+
+  .work-grid { display: grid; }
+  .work-stage { display: none; }
+
+  .panels { list-style: none; margin: 0; padding: 0; display: grid; gap: 6rem; }
+  .panel { display: grid; gap: 2rem; }
+  .panel-phone { justify-self: center; }
+  .panel-phone :global(.phone-stage) { font-size: clamp(8px, 2.4vw, 11px); }
+  .panel-meta { display: flex; gap: 1rem; color: var(--muted); margin: 0 0 1rem; }
+  .pn { color: var(--pa); }
+  .panel-name {
+    font-size: clamp(3.2rem, 8vw, 7rem);
+    margin: 0;
+    background: linear-gradient(100deg, var(--fg) 40%, var(--pa));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.05em;
+  }
+  .panel-line { font-size: clamp(1.2rem, 1.8vw, 1.6rem); line-height: 1.35; max-width: 30ch; margin: 1rem 0 2rem; }
+  .panel-cols { display: grid; gap: 1.5rem; }
+  @media (min-width: 640px) { .panel-cols { grid-template-columns: 1fr 1fr; } }
+  .panel-cols p { margin: 0; color: var(--muted); line-height: 1.6; }
+  .panel-cols .k { color: var(--fg); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+  .panel-cols .k::before { content: ''; width: 1rem; height: 1px; background: var(--pa); }
+  .panel-chips { list-style: none; padding: 0; margin: 2rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .panel-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .case-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    padding-bottom: 0.25rem;
+    background: linear-gradient(var(--pa), var(--pa)) left bottom / 0 1px no-repeat,
+      linear-gradient(var(--line), var(--line)) left bottom / 100% 1px no-repeat;
+    transition: background-size 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .case-link:hover { background-size: 100% 1px, 100% 1px; }
+  .arr { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .case-link:hover .arr { transform: translateX(6px); }
+  .outcome { padding: 0.4rem 0.8rem; border-radius: 9999px; background: var(--pa); color: #0b0b0c; font-size: 0.85rem; }
+  .ctx { color: var(--muted); }
+
+  @media (min-width: 1024px) {
+    .work-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4rem; }
+    .work-stage { display: block; }
+    .stage-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+    .stage-glow {
+      position: absolute;
+      width: 70%;
+      aspect-ratio: 1;
+      border-radius: 9999px;
+      background: var(--tint);
+      filter: blur(120px);
+      opacity: 0.22;
+      transition: background 0.8s ease;
+    }
+    .stage-note { position: absolute; bottom: 2.5rem; color: var(--muted); font-size: 0.65rem; }
+    .stage-index {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+    .stage-index li { color: var(--muted); display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s; }
+    .stage-index li::before { content: ''; width: 0.75rem; height: 1px; background: currentColor; transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .stage-index li.on { color: var(--fg); }
+    .stage-index li.on::before { width: 2rem; background: var(--tint); }
+
+    .panels { gap: 0; }
+    .panel { min-height: 100vh; align-content: center; padding: 4rem 0; }
+    .panel-phone { display: none; }
+  }
+</style>

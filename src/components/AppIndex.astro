@@ -1,0 +1,103 @@
+---
+import { otherApps } from '../data/site';
+const filters = ['All', ...Array.from(new Set(otherApps.map((a) => a.industry)))];
+---
+
+<section class="index" aria-labelledby="index-title" data-app-index>
+  <div class="wrap">
+    <div class="index-head">
+      <h2 id="index-title" class="display index-title" data-split>
+        And <span class="serif">plenty</span> more in production.
+      </h2>
+      <p class="index-sub" data-reveal>
+        25+ apps shipped across marketplaces, healthcare, HRMS, e-commerce, fintech and wellness. A few
+        more from the archive:
+      </p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter by industry" data-reveal>
+      {filters.map((f, i) => (
+        <button type="button" class="fbtn" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>
+      ))}
+    </div>
+
+    <ul class="rows">
+      {otherApps.map((a, i) => (
+        <li class="row" data-industry={a.industry} data-reveal>
+          <span class="r-no mono">{String(i + 7).padStart(2, '0')}</span>
+          <span class="r-name display">{a.name}</span>
+          <span class="r-what">{a.what}</span>
+          <span class="r-tag chip">{a.industry}</span>
+          <span class="r-ctx mono">{a.context}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .index { padding: 6rem 0 8rem; }
+  .index-head { display: grid; gap: 1.5rem; margin-bottom: 3rem; }
+  @media (min-width: 1024px) { .index-head { grid-template-columns: 1.4fr 1fr; align-items: end; } }
+  .index-title { font-size: clamp(2.6rem, 6vw, 5.5rem); margin: 0; }
+  .index-title .serif { color: var(--accent-ink); }
+  .index-sub { color: var(--muted); font-size: 1.1rem; line-height: 1.55; margin: 0; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  .fbtn {
+    height: 2.4rem;
+    padding: 0 1rem;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    font: 500 0.85rem var(--font-sans);
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .fbtn:hover { border-color: var(--fg); }
+  .fbtn[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    grid-template-areas: 'no name tag' 'no what what';
+    gap: 0.4rem 1rem;
+    align-items: center;
+    padding: 1.4rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    isolation: isolate;
+    transition: padding 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s;
+  }
+  .row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .row:hover { color: var(--on-accent); padding-left: 1.5rem; }
+    .row:hover::before { transform: scaleY(1); }
+    .row:hover .r-no, .row:hover .r-what, .row:hover .r-ctx { color: var(--on-accent); }
+    .row:hover .chip { border-color: var(--on-accent); color: var(--on-accent); }
+  }
+  .row[hidden] { display: none; }
+  .r-no { grid-area: no; color: var(--muted); }
+  .r-name { grid-area: name; font-size: clamp(1.5rem, 3vw, 2.4rem); letter-spacing: -0.03em; line-height: 1; }
+  .r-what { grid-area: what; color: var(--muted); font-size: 0.95rem; }
+  .r-tag { grid-area: tag; }
+  .r-ctx { display: none; color: var(--muted); }
+  @media (min-width: 900px) {
+    .row {
+      grid-template-columns: 3rem minmax(12rem, 1.1fr) 2fr 9rem 8rem;
+      grid-template-areas: 'no name what tag ctx';
+    }
+    .r-ctx { display: block; grid-area: ctx; text-align: right; }
+  }
+</style>

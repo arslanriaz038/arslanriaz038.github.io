@@ -1,0 +1,108 @@
+---
+import { journey, education } from '../data/site';
+---
+
+<section class="journey" id="journey" aria-labelledby="journey-title">
+  <div class="wrap">
+    <div class="j-head">
+      <p class="eyebrow">Journey</p>
+      <h2 id="journey-title" class="display j-title" data-split>
+        Release <span class="serif">notes.</span>
+      </h2>
+      <p class="j-sub" data-reveal>
+        A career, versioned. Every role shipped something new, and most releases fixed a few things too.
+      </p>
+    </div>
+
+    <div class="log" data-log>
+      <div class="log-line" aria-hidden="true"><span data-log-progress></span></div>
+      {journey.map((r) => (
+        <article class="rel" data-reveal>
+          <header class="rel-head">
+            <p class="ver display">{r.version}</p>
+            <div class="rel-meta">
+              <span class={`badge ${r.channel}`}>{r.channel}</span>
+              <span class="mono when">{r.when}</span>
+            </div>
+          </header>
+          <div class="rel-body">
+            <h3 class="rel-title">{r.title}</h3>
+            <p class="rel-org"><strong>{r.org}</strong> · {r.where}</p>
+            <ul class="notes">
+              {r.notes.map((n) => (
+                <li><span class={`tag t-${n.tag}`}>{n.tag}</span><span>{n.text}</span></li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+      <article class="rel rel-edu" data-reveal>
+        <header class="rel-head">
+          <p class="ver display">v0.0</p>
+          <div class="rel-meta"><span class="badge build">toolchain</span><span class="mono when">2015 – 2021</span></div>
+        </header>
+        <div class="rel-body">
+          <h3 class="rel-title">Computer Science</h3>
+          <ul class="notes">
+            {education.map((e) => (
+              <li><span class="tag t-init">edu</span><span><strong>{e.degree}</strong>, {e.school} · {e.when}</span></li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .journey { padding: 8rem 0; background: var(--bg-2); border-block: 1px solid var(--line); }
+  .j-head { display: grid; gap: 1.5rem; margin-bottom: 5rem; }
+  .j-title { font-size: clamp(3rem, 9vw, 9rem); margin: 0; }
+  .j-title .serif { color: var(--accent-ink); }
+  .j-sub { color: var(--muted); max-width: 32rem; font-size: 1.15rem; line-height: 1.55; margin: 0; }
+
+  .log { position: relative; display: grid; gap: 4rem; padding-left: 2rem; }
+  .log-line { position: absolute; left: 0; top: 0.5rem; bottom: 0; width: 1px; background: var(--line); }
+  .log-line span { position: absolute; inset: 0; background: var(--accent); transform-origin: top; transform: scaleY(var(--p, 1)); box-shadow: 0 0 12px var(--accent); }
+  .rel { position: relative; display: grid; gap: 1.5rem; }
+  .rel::before {
+    content: '';
+    position: absolute;
+    left: calc(-2rem - 5px);
+    top: 1.6rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 9999px;
+    background: var(--bg-2);
+    border: 2px solid var(--accent);
+  }
+  @media (min-width: 900px) {
+    .log { padding-left: 3rem; }
+    .rel::before { left: calc(-3rem - 5px); }
+    .rel { grid-template-columns: 16rem 1fr; gap: 3rem; }
+  }
+  .ver { font-size: clamp(3.5rem, 7vw, 6rem); margin: 0; letter-spacing: -0.05em; }
+  .rel-meta { display: flex; gap: 0.75rem; align-items: center; margin-top: 0.75rem; }
+  .when { color: var(--muted); }
+  .badge { font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase; padding: 0.25rem 0.55rem; border-radius: 6px; letter-spacing: 0.06em; }
+  .badge.stable { background: var(--accent); color: var(--on-accent); }
+  .badge.beta { background: #ff8a3d; color: #0b0b0c; }
+  .badge.build { border: 1px solid var(--line); color: var(--muted); }
+  .rel-title { font-family: var(--font-display); font-size: clamp(1.5rem, 2.5vw, 2.2rem); letter-spacing: -0.03em; line-height: 1.05; margin: 0.4rem 0 0.5rem; font-weight: 600; }
+  .rel-org { color: var(--muted); margin: 0 0 1.5rem; }
+  .rel-org strong { color: var(--fg); }
+  .notes { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.85rem; }
+  .notes li { display: grid; grid-template-columns: 4.2rem 1fr; gap: 1rem; line-height: 1.55; }
+  .tag { font-family: var(--font-mono); font-size: 0.68rem; padding: 0.2rem 0; text-align: center; border-radius: 5px; height: fit-content; margin-top: 0.15rem; border: 1px solid var(--line); color: var(--muted); }
+  .t-feat { color: #7cc6ff; border-color: color-mix(in srgb, #7cc6ff 40%, transparent); }
+  .t-lead, .t-award { color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent); }
+  .t-ship { color: #3dffb5; border-color: color-mix(in srgb, #3dffb5 40%, transparent); }
+  .t-fix { color: #ff8a3d; border-color: color-mix(in srgb, #ff8a3d 40%, transparent); }
+  .t-ai { color: #b28cff; border-color: color-mix(in srgb, #b28cff 40%, transparent); }
+  .t-pay { color: #ffd23d; border-color: color-mix(in srgb, #ffd23d 40%, transparent); }
+  :global([data-theme='light']) .t-feat { color: #1b6aa8; }
+  :global([data-theme='light']) .t-ship { color: #0a7a52; }
+  :global([data-theme='light']) .t-fix { color: #b4510b; }
+  :global([data-theme='light']) .t-ai { color: #6a3fd1; }
+  :global([data-theme='light']) .t-pay { color: #8a6a00; }
+</style>
