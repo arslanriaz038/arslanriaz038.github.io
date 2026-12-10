@@ -1,0 +1,134 @@
+---
+import { profile } from '../data/site';
+const links = [
+  { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
+  { label: 'LinkedIn', value: 'in/arslanriaz32', href: profile.linkedin },
+  { label: 'GitHub', value: '@arslanriaz038', href: profile.github },
+  ...(profile.resume ? [{ label: 'Résumé', value: 'Download PDF', href: profile.resume }] : []),
+];
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title" data-contact>
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2 id="contact-title" class="display c-title">
+      <span class="c-line" data-split>Got an idea?</span>
+      <span class="c-line c-big" data-split>Let's <span class="serif">ship</span> it.</span>
+    </h2>
+
+    <div class="c-grid">
+      <div class="ship" data-ship>
+        <button type="button" class="ship-btn" data-ship-btn aria-describedby="ship-hint">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" class="ship-track" />
+            <circle cx="50" cy="50" r="46" class="ship-prog" pathLength="100" data-ship-prog />
+          </svg>
+          <span class="ship-label" data-ship-label>Hold to ship</span>
+        </button>
+        <p id="ship-hint" class="sr-only">Press and hold, or press Enter, to play a short release animation and reveal contact details.</p>
+        <ol class="ship-steps mono" aria-live="polite">
+          <li data-step="0"><i></i>Build</li>
+          <li data-step="1"><i></i>Sign</li>
+          <li data-step="2"><i></i>Release</li>
+        </ol>
+        <p class="ship-done" data-ship-done>
+          Shipped. Now it's your turn: <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </p>
+      </div>
+
+      <div class="c-side">
+        <p class="c-lead" data-reveal>
+          I'm open to remote and Lahore-based roles, and to building with founders and teams who want an app
+          people actually use. Tell me what you're making.
+        </p>
+        <ul class="c-links">
+          {links.map((l) => (
+            <li data-reveal>
+              <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener" data-cursor="Open">
+                <span class="mono">{l.label}</span>
+                <span class="c-val">{l.value}</span>
+                <span class="c-arr" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <button type="button" class="copy mono" data-copy={profile.email}>
+          <span data-copy-label>Copy email</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { padding: 8rem 0 6rem; position: relative; overflow: clip; }
+  .c-title { margin: 1.5rem 0 4rem; }
+  .c-line { display: block; }
+  .c-title .c-line:first-child { font-size: clamp(2rem, 5vw, 4.5rem); color: var(--muted); }
+  .c-big { font-size: clamp(4rem, 15vw, 15rem); }
+  .c-big .serif { color: var(--accent-ink); }
+
+  .c-grid { display: grid; gap: 4rem; align-items: center; }
+  @media (min-width: 1024px) { .c-grid { grid-template-columns: auto 1fr; gap: 6rem; } }
+
+  .ship { display: grid; justify-items: center; gap: 1.5rem; }
+  .ship-btn {
+    position: relative;
+    width: clamp(12rem, 22vw, 16rem);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    border: 0;
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 90%, #fff), var(--accent) 60%);
+    color: var(--on-accent);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 30px 80px -20px color-mix(in srgb, var(--accent) 60%, transparent);
+    transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .ship-btn:hover { transform: scale(1.04); }
+  .ship-btn.holding { transform: scale(0.94); }
+  .ship-btn svg { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); transform: rotate(-90deg); }
+  .ship-track { fill: none; stroke: var(--line); stroke-width: 1.2; }
+  .ship-prog { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+  .ship-label { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.03em; }
+  .ship-steps { list-style: none; display: flex; gap: 1.25rem; padding: 0; margin: 0; color: var(--muted); }
+  .ship-steps li { display: flex; align-items: center; gap: 0.4rem; transition: color 0.3s; }
+  .ship-steps i { width: 0.9rem; height: 0.9rem; border-radius: 9999px; border: 1px solid currentColor; display: grid; place-items: center; font-style: normal; font-size: 0.55rem; }
+  .ship-steps li.done { color: var(--fg); }
+  .ship-steps li.done i { background: var(--accent); border-color: var(--accent); }
+  .ship-steps li.done i::after { content: '✓'; color: var(--on-accent); }
+  .ship-done { margin: 0; text-align: center; opacity: 0; transform: translateY(10px); transition: opacity 0.5s, transform 0.5s; }
+  .ship-done a { color: var(--accent-ink); font-weight: 600; border-bottom: 1px solid currentColor; }
+  .ship.is-done .ship-done { opacity: 1; transform: none; }
+
+  .c-lead { font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.5; max-width: 36rem; margin: 0 0 2rem; }
+  .c-links { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .c-links a {
+    display: grid;
+    grid-template-columns: 6rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .c-links .mono { color: var(--muted); }
+  .c-val { font-family: var(--font-display); font-size: clamp(1.2rem, 2.2vw, 1.9rem); letter-spacing: -0.03em; font-weight: 600; overflow-wrap: anywhere; }
+  .c-arr { font-size: 1.4rem; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s; }
+  .c-links a:hover { padding-left: 0.75rem; }
+  .c-links a:hover .c-arr { transform: translate(4px, -4px); color: var(--accent-ink); }
+  .copy {
+    margin-top: 1.5rem;
+    background: none;
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    padding: 0.6rem 1rem;
+    border-radius: 9999px;
+    cursor: pointer;
+  }
+  .copy:hover { color: var(--fg); border-color: var(--fg); }
+</style>

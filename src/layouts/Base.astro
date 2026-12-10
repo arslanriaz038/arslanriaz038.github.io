@@ -1,0 +1,172 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import { profile } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+}
+
+const {
+  title = `${profile.name}: Senior Flutter & Mobile App Developer`,
+  description = `${profile.tagline} Senior Flutter developer and team lead with 5+ years and 25+ production apps for iOS and Android.`,
+  image = 'og.jpg',
+  type = 'website',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(`${base.replace(/\/?$/, '/')}${image}`, Astro.site);
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  description: profile.summary,
+  url: new URL(base, Astro.site).toString(),
+  address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressCountry: 'PK' },
+  sameAs: [profile.linkedin, profile.github],
+  knowsAbout: ['Flutter', 'Dart', 'Android', 'iOS', 'Kotlin', 'Firebase', 'BLoC', 'REST', 'GraphQL', 'Node.js', 'CI/CD'],
+  alumniOf: ['COMSATS University Islamabad', 'Superior University'],
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="author" content={profile.name} />
+    <meta name="theme-color" content="#0b0b0c" />
+    <link rel="icon" type="image/svg+xml" href={`${base.replace(/\/?$/, '/')}favicon.svg`} />
+    <link rel="sitemap" href={`${base.replace(/\/?$/, '/')}sitemap-index.xml`} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+
+    <!-- Theme + motion flags before first paint, so there is no flash. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          d.dataset.theme = t;
+        } catch (e) {}
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('js-motion');
+          // Safety net: never leave content hidden if the motion script fails.
+          setTimeout(function () {
+            if (!window.__motionReady) d.classList.remove('js-motion');
+          }, 3500);
+        }
+      })();
+    </script>
+    <style is:global>
+      @view-transition { navigation: auto; }
+      ::view-transition-old(root) { animation: 0.4s cubic-bezier(0.7, 0, 0.3, 1) both vt-out; }
+      ::view-transition-new(root) { animation: 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both vt-in; }
+      @keyframes vt-out { to { opacity: 0; transform: translateY(-2%); filter: blur(6px); } }
+      @keyframes vt-in { from { opacity: 0; transform: translateY(3%); } }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><em></em></span></div>
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 200;
+    padding: 0.75rem 1rem;
+    border-radius: 9999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+  .skip:focus { top: 1rem; }
+
+  .cursor { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .cursor { display: block; opacity: 0; transition: opacity 0.3s; }
+    :global(html.cursor-on) .cursor { opacity: 1; }
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 150;
+      pointer-events: none;
+      border-radius: 9999px;
+      translate: -50% -50%;
+    }
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+    }
+    .cursor-ring {
+      width: 38px;
+      height: 38px;
+      border: 1px solid color-mix(in srgb, var(--fg) 35%, transparent);
+      display: grid;
+      place-items: center;
+      transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s, border-color 0.3s;
+    }
+    .cursor-ring em {
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-accent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    :global(html.cursor-label) .cursor-ring {
+      width: 84px;
+      height: 84px;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    :global(html.cursor-label) .cursor-ring em { opacity: 1; }
+    :global(html.cursor-hover) .cursor-ring {
+      width: 56px;
+      height: 56px;
+      border-color: var(--accent);
+    }
+  }
+</style>

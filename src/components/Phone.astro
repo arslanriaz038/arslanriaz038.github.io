@@ -1,0 +1,460 @@
+---
+// A CSS-3D phone whose screen is real DOM, so it stays crisp at any size and
+// each project's "screen" is a live, animated illustration (not a screenshot).
+interface Props {
+  screens: string[];
+  active?: string;
+  id?: string;
+  class?: string;
+  label?: string;
+}
+const { screens, active = screens[0], id, class: cls = '', label = 'Illustrated app screen' } = Astro.props;
+const has = (s: string) => screens.includes(s);
+---
+
+<div class={`phone-stage ${cls}`} id={id} data-phone>
+  <div class="phone" data-tilt role="img" aria-label={label}>
+    <div class="side side-l"></div>
+    <div class="side side-r"></div>
+    <div class="side side-t"></div>
+    <div class="side side-b"></div>
+    <div class="back"></div>
+    <div class="front">
+      <div class="screen" data-active={active}>
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span class="sig"><i></i><i></i><i></i><b></b></span></div>
+
+        {has('idea') && (
+          <section class="scr scr-idea" data-screen="idea">
+            <p class="s-label">Pipeline</p>
+            <div class="idea-steps">
+              <div class="idea-step"><span class="dot"></span><b>Idea</b><em>sketch → spec</em></div>
+              <div class="idea-step"><span class="dot"></span><b>Build</b><em>Flutter · native</em></div>
+              <div class="idea-step"><span class="dot"></span><b>Sign</b><em>certs · CI/CD</em></div>
+              <div class="idea-step"><span class="dot"></span><b>Ship</b><em>App Store · Play</em></div>
+            </div>
+            <div class="idea-icons">
+              {Array.from({ length: 8 }).map((_, i) => <span style={`--i:${i}`}></span>)}
+            </div>
+            <div class="toast">
+              <span class="t-icon"></span>
+              <div><b>Ready for Sale</b><em>Your app is live in the store</em></div>
+            </div>
+          </section>
+        )}
+
+        {has('vacuul') && (
+          <section class="scr scr-vacuul" data-screen="vacuul">
+            <p class="s-label">Device · connected</p>
+            <div class="dial">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="50" class="track" />
+                <circle cx="60" cy="60" r="50" class="val" pathLength="100" />
+              </svg>
+              <div class="dial-c"><b>Cool</b><em>program running</em></div>
+            </div>
+            <div class="prog-list">
+              <div class="prog on"><span>Recover</span><i></i></div>
+              <div class="prog"><span>Focus</span><i></i></div>
+              <div class="prog"><span>Calm</span><i></i></div>
+            </div>
+            <div class="cta">Start session</div>
+          </section>
+        )}
+
+        {has('appless') && (
+          <section class="scr scr-appless" data-screen="appless">
+            <p class="s-label">Today</p>
+            <div class="sring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="48" class="track" />
+                <circle cx="60" cy="60" r="48" class="val" pathLength="100" />
+              </svg>
+              <div class="sring-c"><b>Less<br />screen</b><em>more rewards</em></div>
+            </div>
+            <div class="apps">
+              <div class="app-row"><span class="ai" style="--h:340"></span><span class="bar" style="--w:72%"></span></div>
+              <div class="app-row"><span class="ai" style="--h:200"></span><span class="bar" style="--w:48%"></span></div>
+              <div class="app-row"><span class="ai" style="--h:30"></span><span class="bar" style="--w:30%"></span></div>
+            </div>
+            <div class="reward"><span>★</span> Reward unlocked</div>
+          </section>
+        )}
+
+        {has('gasvisor') && (
+          <section class="scr scr-gas" data-screen="gasvisor">
+            <p class="s-label">Cylinder · live</p>
+            <div class="cyl"><div class="cyl-body"><div class="cyl-fill"><span class="wave"></span></div></div><div class="cyl-cap"></div></div>
+            <div class="gas-read"><b data-level>64</b><span>% remaining</span></div>
+            <div class="spark">
+              {Array.from({ length: 14 }).map((_, i) => <i style={`--v:${90 - i * 2 - (i % 3) * 3}`}></i>)}
+            </div>
+          </section>
+        )}
+
+        {has('solar') && (
+          <section class="scr scr-solar" data-screen="solar">
+            <p class="s-label">Generation</p>
+            <div class="sun"></div>
+            <div class="bars">
+              {[30, 52, 46, 70, 64, 88, 76].map((v, i) => <i style={`--v:${v};--i:${i}`}></i>)}
+            </div>
+            <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            <div class="kpi"><div><em>Status</em><b>Performing</b></div><div><em>Panels</em><b>Online</b></div></div>
+          </section>
+        )}
+
+        {has('lokichat') && (
+          <section class="scr scr-loki" data-screen="lokichat">
+            <p class="s-label">AI tutor</p>
+            <div class="msgs">
+              <div class="msg me">Why is the sky blue?</div>
+              <div class="msg ai">Great question! Sunlight scatters off air molecules…</div>
+              <div class="msg me">Explain it like I'm 10</div>
+              <div class="msg ai typing"><i></i><i></i><i></i></div>
+            </div>
+            <div class="composer"><span>Ask anything</span><b>↑</b></div>
+          </section>
+        )}
+
+        {has('salah') && (
+          <section class="scr scr-salah" data-screen="salah">
+            <div class="map">
+              <span class="road r1"></span><span class="road r2"></span><span class="road r3"></span>
+              <span class="fence"></span>
+              <span class="mosque">🕌</span>
+              <span class="me"></span>
+            </div>
+            <div class="toast">
+              <span class="t-icon mute"></span>
+              <div><b>Entered mosque</b><em>Phone silenced · sound returns on exit</em></div>
+            </div>
+            <div class="qibla"><span>Qibla</span><i></i></div>
+          </section>
+        )}
+        <div class="home-bar"></div>
+      </div>
+      <div class="glare"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .phone-stage {
+    --pw: 18.5em;
+    --ph: 38.5em;
+    --depth: 1.1em;
+    font-size: clamp(11px, 1.05vw, 15px);
+    perspective: 1800px;
+    display: grid;
+    place-items: center;
+  }
+  .phone {
+    position: relative;
+    width: var(--pw);
+    height: var(--ph);
+    transform-style: preserve-3d;
+    transform: rotateY(var(--ry, -14deg)) rotateX(var(--rx, 6deg)) rotateZ(var(--rz, 0deg));
+    will-change: transform;
+  }
+  .front,
+  .back,
+  .side {
+    position: absolute;
+    backface-visibility: hidden;
+  }
+  .front {
+    inset: 0;
+    border-radius: 3em;
+    background: linear-gradient(145deg, #2c2c30, #0d0d0f);
+    padding: 0.55em;
+    transform: translateZ(calc(var(--depth) / 2));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), var(--shadow);
+  }
+  .back {
+    inset: 0;
+    border-radius: 3em;
+    background: linear-gradient(160deg, #3a3a40, #111);
+    transform: translateZ(calc(var(--depth) / -2)) rotateY(180deg);
+  }
+  .side {
+    background: linear-gradient(90deg, #1a1a1d, #3a3a40, #1a1a1d);
+  }
+  .side-l,
+  .side-r {
+    top: 2.6em;
+    bottom: 2.6em;
+    width: var(--depth);
+    left: calc(50% - var(--depth) / 2);
+  }
+  .side-l { transform: rotateY(-90deg) translateZ(calc(var(--pw) / 2)); }
+  .side-r { transform: rotateY(90deg) translateZ(calc(var(--pw) / 2)); }
+  .side-t,
+  .side-b {
+    left: 2.6em;
+    right: 2.6em;
+    height: var(--depth);
+    top: calc(50% - var(--depth) / 2);
+  }
+  .side-t { transform: rotateX(90deg) translateZ(calc(var(--ph) / 2)); }
+  .side-b { transform: rotateX(-90deg) translateZ(calc(var(--ph) / 2)); }
+
+  .glare {
+    position: absolute;
+    inset: 0;
+    border-radius: 3em;
+    pointer-events: none;
+    background: linear-gradient(
+      calc(115deg + var(--gx, 0deg)),
+      transparent 30%,
+      rgb(255 255 255 / 0.09) 45%,
+      transparent 60%
+    );
+  }
+
+  .screen {
+    position: relative;
+    height: 100%;
+    border-radius: 2.5em;
+    overflow: hidden;
+    background: #08080a;
+    color: #f4f2ee;
+    font-family: var(--font-sans);
+  }
+  .island {
+    position: absolute;
+    top: 0.7em;
+    left: 50%;
+    width: 6.4em;
+    height: 1.75em;
+    border-radius: 9999px;
+    background: #000;
+    transform: translateX(-50%);
+    z-index: 5;
+  }
+  .status {
+    position: absolute;
+    top: 0.95em;
+    left: 1.6em;
+    right: 1.6em;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8em;
+    font-weight: 600;
+    z-index: 4;
+  }
+  .sig { display: flex; gap: 0.15em; align-items: flex-end; }
+  .sig i { width: 0.22em; background: currentColor; border-radius: 1px; }
+  .sig i:nth-child(1) { height: 0.4em; }
+  .sig i:nth-child(2) { height: 0.6em; }
+  .sig i:nth-child(3) { height: 0.8em; }
+  .sig b { width: 1.4em; height: 0.7em; border: 1.5px solid currentColor; border-radius: 0.2em; margin-left: 0.3em; }
+  .home-bar {
+    position: absolute;
+    bottom: 0.6em;
+    left: 50%;
+    width: 7em;
+    height: 0.3em;
+    border-radius: 9px;
+    background: rgb(255 255 255 / 0.7);
+    transform: translateX(-50%);
+    z-index: 5;
+  }
+
+  /* Screen switching */
+  .scr {
+    position: absolute;
+    inset: 0;
+    padding: 4em 1.4em 2em;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1em;
+    opacity: 0;
+    transform: translateY(6%) scale(0.97);
+    filter: blur(6px);
+    transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s ease;
+    pointer-events: none;
+  }
+  .screen[data-active='idea'] .scr-idea,
+  .screen[data-active='vacuul'] .scr-vacuul,
+  .screen[data-active='appless'] .scr-appless,
+  .screen[data-active='gasvisor'] .scr-gas,
+  .screen[data-active='solar'] .scr-solar,
+  .screen[data-active='lokichat'] .scr-loki,
+  .screen[data-active='salah'] .scr-salah {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .s-label {
+    font-family: var(--font-mono);
+    font-size: 0.68em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+  .toast {
+    display: flex;
+    gap: 0.8em;
+    align-items: center;
+    padding: 0.9em;
+    border-radius: 1.2em;
+    background: rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .toast b { display: block; font-size: 0.85em; }
+  .toast em { font-style: normal; font-size: 0.7em; opacity: 0.6; }
+  .t-icon {
+    flex: none;
+    width: 2.4em;
+    height: 2.4em;
+    border-radius: 0.7em;
+    background: linear-gradient(135deg, var(--accent), #3dffb5);
+  }
+  .cta {
+    margin-top: auto;
+    text-align: center;
+    padding: 1em;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.85em;
+  }
+
+  /* --- idea --- */
+  .scr-idea { background: radial-gradient(120% 60% at 50% 0%, #1d2410, #08080a 60%); }
+  .idea-steps { display: grid; gap: 0.5em; }
+  .idea-step {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.7em;
+    padding: 0.7em 0.9em;
+    border-radius: 0.9em;
+    background: rgb(255 255 255 / 0.05);
+    font-size: 0.85em;
+  }
+  .idea-step em { font-style: normal; font-family: var(--font-mono); font-size: 0.72em; opacity: 0.5; }
+  .idea-step .dot { width: 0.6em; height: 0.6em; border-radius: 9px; background: #444; }
+  .scr-idea .idea-step .dot { animation: step 4s infinite; }
+  .idea-step:nth-child(2) .dot { animation-delay: 0.6s !important; }
+  .idea-step:nth-child(3) .dot { animation-delay: 1.2s !important; }
+  .idea-step:nth-child(4) .dot { animation-delay: 1.8s !important; }
+  @keyframes step {
+    0%, 10% { background: #444; box-shadow: none; }
+    20%, 90% { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    100% { background: #444; }
+  }
+  .idea-icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7em; }
+  .idea-icons span {
+    aspect-ratio: 1;
+    border-radius: 0.9em;
+    background: linear-gradient(135deg, hsl(calc(var(--i) * 40 + 60) 80% 60%), hsl(calc(var(--i) * 40 + 120) 70% 40%));
+    animation: pop 4s calc(var(--i) * 0.12s) infinite cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  @keyframes pop {
+    0% { transform: scale(0.4); opacity: 0; }
+    15%, 85% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0; }
+  }
+  .scr-idea .toast { margin-top: auto; }
+
+  /* --- vacuul --- */
+  .scr-vacuul { background: radial-gradient(100% 60% at 50% 30%, #0f2a3d, #06090c 70%); }
+  .dial { position: relative; width: 78%; margin: 0.5em auto 0; aspect-ratio: 1; }
+  .dial svg, .sring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .track { fill: none; stroke: rgb(255 255 255 / 0.08); stroke-width: 8; }
+  .val { fill: none; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s; }
+  .scr-vacuul .val { stroke: #7cc6ff; filter: drop-shadow(0 0 6px #7cc6ff); }
+  .screen[data-active='vacuul'] .scr-vacuul .val { stroke-dashoffset: 32; }
+  .dial-c, .sring-c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .dial-c b, .sring-c b { font-family: var(--font-display); font-size: 2.2em; letter-spacing: -0.04em; line-height: 0.9; }
+  .dial-c em, .sring-c em { font-style: normal; font-size: 0.7em; opacity: 0.6; margin-top: 0.4em; }
+  .prog-list { display: flex; gap: 0.5em; }
+  .prog { flex: 1; padding: 0.7em 0.5em; border-radius: 0.9em; background: rgb(255 255 255 / 0.05); font-size: 0.75em; text-align: center; }
+  .prog.on { background: #7cc6ff; color: #04121c; font-weight: 600; }
+  .scr-vacuul .cta { background: #e9f6ff; color: #04121c; }
+
+  /* --- appless --- */
+  .scr-appless { background: radial-gradient(100% 60% at 50% 25%, #1f2a08, #08080a 70%); }
+  .sring { position: relative; width: 74%; margin: 0.3em auto 0; aspect-ratio: 1; }
+  .scr-appless .val { stroke: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); }
+  .screen[data-active='appless'] .scr-appless .val { stroke-dashoffset: 58; }
+  .apps { display: grid; gap: 0.55em; }
+  .app-row { display: flex; align-items: center; gap: 0.7em; }
+  .ai { width: 1.8em; height: 1.8em; border-radius: 0.5em; background: hsl(var(--h) 70% 55%); flex: none; }
+  .bar { height: 0.5em; border-radius: 9px; background: rgb(255 255 255 / 0.15); width: 0; transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s; }
+  .screen[data-active='appless'] .bar { width: var(--w); }
+  .reward { margin-top: auto; padding: 0.9em; border-radius: 1em; background: var(--accent); color: #0b0b0c; font-weight: 700; font-size: 0.85em; text-align: center; }
+
+  /* --- gas --- */
+  .scr-gas { background: radial-gradient(100% 60% at 50% 30%, #3a1c08, #0b0806 70%); align-items: center; }
+  .scr-gas .s-label { align-self: flex-start; }
+  .cyl { position: relative; width: 38%; margin-top: 0.6em; }
+  .cyl-cap { position: absolute; top: -0.8em; left: 32%; right: 32%; height: 1.2em; border-radius: 0.4em 0.4em 0 0; background: #555; }
+  .cyl-body { position: relative; height: 12em; border-radius: 2.2em; border: 2px solid rgb(255 255 255 / 0.25); overflow: hidden; }
+  .cyl-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(#ffb36b, #ff6a1a); transition: height 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s; }
+  .screen[data-active='gasvisor'] .cyl-fill { height: 64%; }
+  .wave { position: absolute; top: -0.6em; left: -50%; width: 200%; height: 1.2em; background: radial-gradient(circle at 50% 100%, transparent 0.5em, #ffb36b 0.55em) 0 0 / 1.6em 1.2em repeat-x; animation: wave 2.5s linear infinite; }
+  @keyframes wave { to { transform: translateX(25%); } }
+  .gas-read { display: flex; align-items: baseline; gap: 0.3em; }
+  .gas-read b { font-family: var(--font-display); font-size: 3em; letter-spacing: -0.05em; color: #ffb36b; }
+  .gas-read span { font-size: 0.8em; opacity: 0.6; }
+  .spark { display: flex; align-items: flex-end; gap: 0.25em; height: 3.5em; width: 100%; margin-top: auto; }
+  .spark i { flex: 1; height: calc(var(--v) * 1%); border-radius: 3px; background: linear-gradient(#ff8a3d, transparent); opacity: 0.7; }
+
+  /* --- solar --- */
+  .scr-solar { background: radial-gradient(100% 60% at 80% 10%, #3a300a, #0a0906 70%); }
+  .sun { width: 4.5em; height: 4.5em; border-radius: 9999px; background: radial-gradient(#ffe27a, #ffb800); box-shadow: 0 0 40px #ffcc33; align-self: flex-end; animation: spin 20s linear infinite; margin-top: -0.5em; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .bars { display: flex; gap: 0.5em; align-items: flex-end; height: 11em; margin-top: auto; }
+  .bars i { flex: 1; border-radius: 0.5em 0.5em 0.2em 0.2em; background: linear-gradient(#ffd23d, rgb(255 210 61 / 0.15)); height: 4%; transition: height 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.3s + var(--i) * 0.07s); }
+  .screen[data-active='solar'] .bars i { height: calc(var(--v) * 1%); }
+  .days { display: flex; justify-content: space-around; font-family: var(--font-mono); font-size: 0.65em; opacity: 0.5; }
+  .kpi { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5em; }
+  .kpi div { padding: 0.8em; border-radius: 0.9em; background: rgb(255 255 255 / 0.06); }
+  .kpi em { display: block; font-style: normal; font-size: 0.65em; opacity: 0.55; }
+  .kpi b { font-size: 0.9em; }
+
+  /* --- lokichat --- */
+  .scr-loki { background: radial-gradient(100% 60% at 50% 0%, #22163d, #09080c 70%); }
+  .msgs { display: flex; flex-direction: column; gap: 0.6em; margin-top: 0.5em; }
+  .msg { max-width: 80%; padding: 0.7em 0.95em; border-radius: 1.1em; font-size: 0.8em; line-height: 1.35; opacity: 0; transform: translateY(10px); transition: opacity 0.4s, transform 0.5s; }
+  .msg.me { align-self: flex-end; background: #b28cff; color: #120a22; border-bottom-right-radius: 0.3em; }
+  .msg.ai { align-self: flex-start; background: rgb(255 255 255 / 0.08); border-bottom-left-radius: 0.3em; }
+  .screen[data-active='lokichat'] .msg { opacity: 1; transform: none; }
+  .screen[data-active='lokichat'] .msg:nth-child(2) { transition-delay: 0.5s; }
+  .screen[data-active='lokichat'] .msg:nth-child(3) { transition-delay: 1s; }
+  .screen[data-active='lokichat'] .msg:nth-child(4) { transition-delay: 1.5s; }
+  .typing { display: flex; gap: 0.3em; }
+  .typing i { width: 0.45em; height: 0.45em; border-radius: 9px; background: #fff; opacity: 0.5; animation: blink 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.2s; }
+  .typing i:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 50% { opacity: 1; transform: translateY(-2px); } }
+  .composer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding: 0.4em 0.4em 0.4em 1.1em; border-radius: 9999px; background: rgb(255 255 255 / 0.07); font-size: 0.8em; }
+  .composer span { opacity: 0.5; }
+  .composer b { width: 2.2em; height: 2.2em; display: grid; place-items: center; border-radius: 9999px; background: #b28cff; color: #120a22; }
+
+  /* --- salah --- */
+  .scr-salah { padding-top: 0; background: #07120e; }
+  .map { position: relative; height: 62%; margin: 0 -1.4em; background: radial-gradient(circle at 50% 45%, #0f2a20, #07120e 70%); overflow: hidden; }
+  .road { position: absolute; background: rgb(255 255 255 / 0.07); }
+  .r1 { left: -10%; right: -10%; top: 58%; height: 1.2em; transform: rotate(-12deg); }
+  .r2 { top: -10%; bottom: -10%; left: 30%; width: 0.9em; transform: rotate(8deg); }
+  .r3 { top: -10%; bottom: -10%; left: 72%; width: 0.6em; transform: rotate(-20deg); }
+  .fence { position: absolute; left: 50%; top: 45%; width: 9em; height: 9em; margin: -4.5em; border-radius: 9999px; border: 1.5px dashed #3dffb5; background: rgb(61 255 181 / 0.08); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.06); background: rgb(61 255 181 / 0.14); } }
+  .mosque { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); font-size: 2em; }
+  .me { position: absolute; width: 1em; height: 1em; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 0.35em rgb(124 198 255 / 0.5); left: 15%; top: 80%; transition: left 2s cubic-bezier(0.5, 0, 0.2, 1) 0.3s, top 2s cubic-bezier(0.5, 0, 0.2, 1) 0.3s; }
+  .screen[data-active='salah'] .me { left: 58%; top: 52%; }
+  .scr-salah .toast { opacity: 0; transform: translateY(1em); transition: opacity 0.5s 2.2s, transform 0.5s 2.2s; }
+  .screen[data-active='salah'] .scr-salah .toast { opacity: 1; transform: none; }
+  .t-icon.mute { background: #3dffb5 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2307120e' stroke-width='2.2' stroke-linecap='round'><path d='M11 5 6 9H3v6h3l5 4z'/><path d='m22 9-6 6M16 9l6 6'/></svg>") center / 55% no-repeat; }
+  .qibla { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding: 0.8em 1em; border-radius: 1em; background: rgb(255 255 255 / 0.05); font-size: 0.8em; }
+  .qibla i { width: 1.8em; height: 1.8em; border-radius: 9999px; border: 1.5px solid #3dffb5; position: relative; }
+  .qibla i::after { content: ''; position: absolute; left: 50%; top: 10%; width: 2px; height: 40%; background: #3dffb5; transform-origin: bottom; transform: translateX(-50%) rotate(35deg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scr, .val, .bar, .cyl-fill, .bars i, .msg, .me, .scr-salah .toast { transition: none !important; }
+  }
+</style>

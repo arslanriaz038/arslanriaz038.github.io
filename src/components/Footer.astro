@@ -1,0 +1,33 @@
+---
+import { profile } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="f-name display" aria-hidden="true">Arslan&nbsp;Riaz</p>
+    <div class="f-row">
+      <p class="mono">© {year} {profile.name}</p>
+      <p class="mono">Built with Astro, GSAP &amp; WebGL</p>
+      <a href="#top" class="mono f-top" data-magnetic>Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding: 2rem 0 2rem; border-top: 1px solid var(--line); overflow: clip; }
+  .f-name {
+    font-size: clamp(4rem, 18.5vw, 20rem);
+    margin: 0;
+    line-height: 0.8;
+    white-space: nowrap;
+    background: linear-gradient(var(--fg), color-mix(in srgb, var(--fg) 10%, transparent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.06em;
+  }
+  .f-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 2rem; color: var(--muted); }
+  .f-row p { margin: 0; }
+  .f-top:hover { color: var(--accent-ink); }
+</style>
