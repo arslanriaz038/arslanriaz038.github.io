@@ -4,6 +4,11 @@ import { featured } from '../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const screens = featured.map((p) => p.screen);
 const pad = (n: number) => String(n).padStart(2, '0');
+// Swap the stage note to "Real app screen" while a project with real screenshots is showing.
+const realNoteCss = featured
+  .filter((p) => p.shots)
+  .map((p) => `.stage-sticky:has(.screen[data-active='${p.screen}']) .stage-note`)
+  .join(',');
 ---
 
 <section class="work" id="work" data-work style={`--tint:${featured[0].accent}`}>
@@ -23,7 +28,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="stage-sticky">
         <div class="stage-glow"></div>
         <Phone screens={screens} active={screens[0]} id="work-phone" />
-        <p class="stage-note mono">Illustrative UI</p>
+        <p class="stage-note mono"><span class="n-ill">Illustrative UI</span><span class="n-real">Real app screen</span></p>
+        {realNoteCss && <style is:inline set:html={`${realNoteCss.replaceAll('.stage-note', '.stage-note .n-ill')}{display:none}${realNoteCss.replaceAll('.stage-note', '.stage-note .n-real')}{display:inline}`}></style>}
         <ol class="stage-index">
           {featured.map((p, i) => <li data-index-item={p.screen}><span>{pad(i + 1)}</span></li>)}
         </ol>
@@ -156,6 +162,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       opacity: 0.22;
       transition: background 0.8s ease;
     }
+    .stage-note .n-real { display: none; }
     .stage-note { position: absolute; bottom: 2.5rem; color: var(--muted); font-size: 0.65rem; }
     .stage-index {
       position: absolute;

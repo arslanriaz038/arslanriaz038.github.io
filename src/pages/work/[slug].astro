@@ -53,10 +53,29 @@ const meta = [
       </div>
       <div class="c-phone">
         <div class="c-glow" aria-hidden="true"></div>
-        <Phone screens={[p.screen]} active={p.screen} label={`Illustration of the ${p.name} app`} />
-        <p class="mono note">Illustrative UI</p>
+        <Phone screens={[p.screen]} active={p.screen} label={p.shots ? `${p.name} app screen` : `Illustration of the ${p.name} app`} />
+        <p class="mono note">{p.shots ? 'Real app screen' : 'Illustrative UI'}</p>
       </div>
     </header>
+
+    {p.shots && (
+      <section class="c-shots" aria-label={`${p.name} screenshots`}>
+        <div class="wrap shots-head">
+          <h2 class="mono k">Screens · from the store listing</h2>
+          {p.link && <a href={p.link.href} class="mono shots-link" target="_blank" rel="noopener">{p.link.label} ↗</a>}
+        </div>
+        <ul class="shots" tabindex="0">
+          {p.shots.map((s, i) => (
+            <li>
+              <figure>
+                <img src={base + s.src} alt={s.alt} width="1080" height="2400" loading="lazy" decoding="async" />
+                <figcaption><span class="mono">{pad(i + 1)}</span> {s.alt}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <section class="c-sec wrap">
       <h2 class="mono k">01 · The problem</h2>
@@ -129,6 +148,36 @@ const meta = [
   .c-glow { position: absolute; width: 70%; aspect-ratio: 1; border-radius: 9999px; background: var(--pa); filter: blur(120px); opacity: 0.25; }
   .note { position: absolute; bottom: -1.5rem; color: var(--muted); font-size: 0.65rem; }
 
+  .c-shots { padding: 4rem 0 5rem; border-top: 1px solid var(--line); }
+  .shots-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2rem; }
+  .shots-link { color: var(--muted); font-size: 0.75rem; }
+  .shots-link:hover { color: var(--pa); }
+  .shots {
+    list-style: none;
+    margin: 0;
+    padding: 0 max(1.25rem, calc((100% - 1440px) / 2)) 1rem;
+    scroll-padding-inline: max(1.25rem, calc((100% - 1440px) / 2));
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+  }
+  @media (min-width: 768px) { .shots { padding-inline: max(2.5rem, calc((100% - 1440px) / 2)); scroll-padding-inline: max(2.5rem, calc((100% - 1440px) / 2)); } }
+  .shots li { flex: 0 0 clamp(11rem, 22vw, 16rem); scroll-snap-align: start; }
+  .shots figure { margin: 0; }
+  .shots img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 1.5rem;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--pa) 45%, transparent);
+    background: #fff;
+  }
+  .shots figcaption { margin-top: 0.9rem; color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
+  .shots figcaption span { color: var(--pa); margin-right: 0.35rem; }
   .c-sec { padding: 5rem 0; border-top: 1px solid var(--line); display: grid; gap: 2rem; }
   @media (min-width: 1024px) { .c-sec { grid-template-columns: 16rem 1fr; } }
   .k { color: var(--muted); margin: 0; font-weight: 400; }

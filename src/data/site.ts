@@ -51,6 +51,9 @@ export interface CaseStudy {
   outcome?: string; // only filled when the resume states it
   platforms?: string; // only when the resume states it
   link?: { label: string; href: string };
+  // Real app screens (paths under public/). When set, the phone shows the
+  // first one instead of the illustration and the case page shows them all.
+  shots?: { src: string; alt: string }[];
 }
 
 export const featured: CaseStudy[] = [
@@ -142,6 +145,18 @@ export const featured: CaseStudy[] = [
     ],
     role: ['Developed the Flutter app'],
     stack: ['Flutter', 'Firebase'],
+    link: { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.matedevelopers.smartsolar' },
+    // Screenshots from the app's public Google Play listing.
+    shots: [
+      { src: 'work/smart-solar/01.webp', alt: 'Home: live flow between solar panels, battery, inverter, grid and home' },
+      { src: 'work/smart-solar/02.webp', alt: 'Home in dark mode' },
+      { src: 'work/smart-solar/03.webp', alt: 'Live chart of inverter voltage, frequency, load and PV power' },
+      { src: 'work/smart-solar/04.webp', alt: 'Usage: daily solar, battery, grid and efficiency totals' },
+      { src: 'work/smart-solar/05.webp', alt: 'Fault history: grid line failures and over-load errors this month' },
+      { src: 'work/smart-solar/06.webp', alt: 'Notifications for temperature, grid and device status' },
+      { src: 'work/smart-solar/07.webp', alt: 'Live status of every connected inverter' },
+      { src: 'work/smart-solar/08.webp', alt: 'Per-device notification settings' },
+    ],
   },
   {
     slug: 'lokichat',

@@ -1,6 +1,9 @@
 ---
 // A CSS-3D phone whose screen is real DOM, so it stays crisp at any size and
-// each project's "screen" is a live, animated illustration (not a screenshot).
+// each project's "screen" is a live, animated illustration. Projects that have
+// real screenshots (featured[].shots) show their first screenshot instead.
+import { featured } from '../data/site';
+
 interface Props {
   screens: string[];
   active?: string;
@@ -10,9 +13,17 @@ interface Props {
 }
 const { screens, active = screens[0], id, class: cls = '', label = 'Illustrated app screen' } = Astro.props;
 const has = (s: string) => screens.includes(s);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const shotOf = (s: string) => featured.find((p) => p.screen === s)?.shots?.[0];
+// Hide the drawn status bar on screens that are real screenshots (they carry their own).
+const shotScreens = screens.filter((s) => shotOf(s));
+const statusCss = shotScreens.length
+  ? shotScreens.map((s) => `.screen[data-active='${s}'] .status`).join(',') + '{opacity:0}'
+  : '';
 ---
 
 <div class={`phone-stage ${cls}`} id={id} data-phone>
+  {statusCss && <style is:inline set:html={statusCss}></style>}
   <div class="phone" data-tilt role="img" aria-label={label}>
     <div class="side side-l"></div>
     <div class="side side-r"></div>
@@ -92,7 +103,12 @@ const has = (s: string) => screens.includes(s);
           </section>
         )}
 
-        {has('solar') && (
+        {has('solar') && shotOf('solar') && (
+          <section class="scr scr-solar scr-shot" data-screen="solar">
+            <img src={base + shotOf('solar')!.src} alt={shotOf('solar')!.alt} width="1080" height="2400" loading="lazy" decoding="async" />
+          </section>
+        )}
+        {has('solar') && !shotOf('solar') && (
           <section class="scr scr-solar" data-screen="solar">
             <p class="s-label">Generation</p>
             <div class="sun"></div>
@@ -286,6 +302,9 @@ const has = (s: string) => screens.includes(s);
     transform: none;
     filter: none;
   }
+  .scr-shot { padding: 0; gap: 0; background: #fff; }
+  .scr-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .status { transition: opacity 0.4s ease; }
   .s-label {
     font-family: var(--font-mono);
     font-size: 0.68em;
