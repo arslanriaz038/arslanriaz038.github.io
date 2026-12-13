@@ -48,7 +48,7 @@ export interface CaseStudy {
   architecture: { layer: string; detail: string }[];
   role: string[];
   stack: string[];
-  outcome?: string; // only filled when the resume states it
+  outcome?: string; // only filled when the resume or Arslan states it
   platforms?: string; // only when the resume states it
   link?: { label: string; href: string };
   // Real app screens (paths under public/). When set, the phone shows the
@@ -145,6 +145,7 @@ export const featured: CaseStudy[] = [
     ],
     role: ['Developed the Flutter app'],
     stack: ['Flutter', 'Firebase'],
+    outcome: '100k+ downloads on Google Play', // stated by Arslan, Dec 2026
     link: { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.matedevelopers.smartsolar' },
     // Screenshots from the app's public Google Play listing.
     shots: [
