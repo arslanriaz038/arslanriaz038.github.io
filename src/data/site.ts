@@ -133,7 +133,8 @@ export const featured: CaseStudy[] = [
     kicker: 'Energy',
     oneLiner: 'Solar monitoring that tracks how a system is performing, built on Firebase.',
     year: '2024–26',
-    context: 'Ähdus Technology GmbH',
+    // Not an Ähdus project: a part-time project Arslan built for relatives (Dec 2026).
+    context: 'Part-time project',
     industry: 'IoT / Energy',
     accent: '#ffd23d',
     screen: 'solar',
@@ -230,7 +231,7 @@ export const journey = [
     notes: [
       { tag: 'lead', text: 'Led and mentored 4 Flutter developers; owned technical decisions, code reviews and coding standards.' },
       { tag: 'arch', text: 'Designed the BLoC/Cubit, Repository and Data Provider architecture used across multiple client apps.' },
-      { tag: 'feat', text: 'Shipped VACUUL, Appless, GasVisor and Smart Solar.' },
+      { tag: 'feat', text: 'Shipped VACUUL, Appless and GasVisor.' },
       { tag: 'ship', text: 'Ran app signing, build configuration, CI/CD and 8+ production releases on Google Play and the App Store.' },
       { tag: 'fix', text: 'Resolved complex rendering, performance, API and platform-specific production issues.' },
     ],
