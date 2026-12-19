@@ -1,4 +1,5 @@
 ---
+import { profile } from '../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const links = [
   { href: `${base}#work`, label: 'Work' },
@@ -22,6 +23,9 @@ const links = [
         {links.map((l) => (
           <li><a href={l.href} class="nav-link"><span class="nl-clip"><span data-text={l.label}>{l.label}</span></span></a></li>
         ))}
+        {profile.resume && (
+          <li><a href={`${base}${profile.resume}`} class="nav-link" target="_blank" rel="noopener"><span class="nl-clip"><span data-text="Résumé">Résumé</span></span></a></li>
+        )}
       </ul>
     </nav>
     <button class="theme" type="button" data-theme-toggle aria-label="Switch colour theme" data-magnetic>
@@ -124,7 +128,7 @@ const links = [
   }
   .nav-link:hover .nl-clip > span { transform: translateY(-100%); }
   @media (max-width: 520px) {
-    nav li:nth-child(3) { display: none; }
+    nav li:nth-child(2), nav li:nth-child(3) { display: none; }
     .nav-link { padding: 0.55rem 0.7rem; font-size: 0.8rem; }
   }
 

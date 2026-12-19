@@ -1,6 +1,7 @@
 ---
 import Phone from './Phone.astro';
 import { profile } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <section class="hero" id="top" data-hero>
@@ -35,6 +36,9 @@ import { profile } from '../data/site';
       <div class="hero-cta" data-hero-in>
         <a href="#work" class="btn btn-solid" data-magnetic>See the work <span aria-hidden="true">↓</span></a>
         <a href="#contact" class="btn" data-magnetic>Start a project</a>
+        {profile.resume && (
+          <a href={`${base}${profile.resume}`} class="btn" target="_blank" rel="noopener" data-magnetic>Résumé <span aria-hidden="true">↗</span></a>
+        )}
       </div>
       <p class="hero-avail mono" data-hero-in><span class="dot"></span>{profile.availability}</p>
     </div>
