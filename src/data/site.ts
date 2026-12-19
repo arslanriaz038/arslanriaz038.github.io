@@ -12,8 +12,8 @@ export const profile = {
   email: 'arslanriaz32@gmail.com',
   linkedin: 'https://www.linkedin.com/in/arslanriaz32/',
   github: 'https://github.com/arslanriaz038',
-  // TODO(arslan): replace with an up-to-date public resume link (PDF).
-  resume: '',
+  // Resume PDF served from public/. Replace that file to update the CV everywhere.
+  resume: 'Muhammad-Arslan-Riaz-CV.pdf',
   tagline: 'I turn ideas into beautifully crafted, production-ready applications that people can actually use.',
   summary:
     'Senior Flutter Developer with 5+ years of experience building and shipping cross-platform iOS and Android apps, with 25+ production apps delivered across marketplaces, healthcare, HRMS, e-commerce, fintech, wellness, AI and IoT. Most recently led a team of 4 Flutter developers at Ähdus Technology GmbH (Germany, remote), owning architecture, code review and store releases.',

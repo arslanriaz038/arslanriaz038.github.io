@@ -1,10 +1,11 @@
 ---
 import { profile } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const links = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
   { label: 'LinkedIn', value: 'in/arslanriaz32', href: profile.linkedin },
   { label: 'GitHub', value: '@arslanriaz038', href: profile.github },
-  ...(profile.resume ? [{ label: 'Résumé', value: 'Download PDF', href: profile.resume }] : []),
+  ...(profile.resume ? [{ label: 'Résumé', value: 'Download PDF', href: `${base}${profile.resume}` }] : []),
 ];
 ---
 
@@ -44,7 +45,7 @@ const links = [
         <ul class="c-links">
           {links.map((l) => (
             <li data-reveal>
-              <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener" data-cursor="Open">
+              <a href={l.href} target={l.href.startsWith('http') || l.href.endsWith('.pdf') ? '_blank' : undefined} rel="noopener" data-cursor="Open">
                 <span class="mono">{l.label}</span>
                 <span class="c-val">{l.value}</span>
                 <span class="c-arr" aria-hidden="true">↗</span>
