@@ -16,7 +16,8 @@ Personal portfolio of **Muhammad Arslan Riaz**, Senior Flutter Developer and Flu
 ## Editing content
 
 All copy lives in [`src/data/site.ts`](src/data/site.ts): profile, stats, featured case studies,
-the app index, career history and the stack diagram. Every fact there comes from the résumé.
+the app index, career history and the stack diagram. Facts come from the résumé, or from a
+project's own source code and store listing where a comment in the file says so.
 Fields marked `TODO(arslan)` are waiting on real data (for example the public résumé link).
 
 ## Develop

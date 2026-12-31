@@ -14,16 +14,22 @@ interface Props {
 const { screens, active = screens[0], id, class: cls = '', label = 'Illustrated app screen' } = Astro.props;
 const has = (s: string) => screens.includes(s);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const shotOf = (s: string) => featured.find((p) => p.screen === s)?.shots?.[0];
-// Hide the drawn status bar on screens that are real screenshots (they carry their own).
-const shotScreens = screens.filter((s) => shotOf(s));
+const projectOf = (s: string) => featured.find((p) => p.screen === s);
+const shotOf = (s: string) => (projectOf(s)?.drawnPhone ? undefined : projectOf(s)?.shots?.[0]);
+// Hide the drawn status bar on screens that are real screenshots with their own,
+// and turn it dark above light screenshots that have none.
+const shotScreens = screens.filter((s) => shotOf(s) && !projectOf(s)?.shotsLackStatusBar);
+const bareScreens = screens.filter((s) => shotOf(s) && projectOf(s)?.shotsLackStatusBar);
 const statusCss = shotScreens.length
   ? shotScreens.map((s) => `.screen[data-active='${s}'] .status`).join(',') + '{opacity:0}'
+  : '';
+const darkStatusCss = bareScreens.length
+  ? bareScreens.map((s) => `.screen[data-active='${s}'] .status`).join(',') + '{color:#111}'
   : '';
 ---
 
 <div class={`phone-stage ${cls}`} id={id} data-phone>
-  {statusCss && <style is:inline set:html={statusCss}></style>}
+  {(statusCss || darkStatusCss) && <style is:inline set:html={statusCss + darkStatusCss}></style>}
   <div class="phone" data-tilt role="img" aria-label={label}>
     <div class="side side-l"></div>
     <div class="side side-r"></div>
@@ -146,6 +152,29 @@ const statusCss = shotScreens.length
               <div><b>Entered mosque</b><em>Phone silenced · sound returns on exit</em></div>
             </div>
             <div class="qibla"><span>Qibla</span><i></i></div>
+          </section>
+        )}
+
+        {has('mangwao') && shotOf('mangwao') && (
+          <section class="scr scr-mangwao scr-shot scr-bare" data-screen="mangwao">
+            <img src={base + shotOf('mangwao')!.src} alt={shotOf('mangwao')!.alt} width="1080" height="2340" loading="lazy" decoding="async" />
+          </section>
+        )}
+
+        {has('geomimic') && (
+          <section class="scr scr-geo" data-screen="geomimic">
+            <div class="g-map">
+              <span class="g-river"></span>
+              <span class="g-road g1"></span><span class="g-road g2"></span><span class="g-road g3"></span><span class="g-road g4"></span>
+              <span class="g-pin"></span>
+            </div>
+            <div class="g-search">Search a place or type lat, lng</div>
+            <div class="g-joy"><em>Walking</em><span class="g-pad"><i></i></span></div>
+            <div class="g-card">
+              <em>Mock location is on</em>
+              <b>48.8584, 2.2945</b>
+              <span class="g-stop">Stop</span>
+            </div>
           </section>
         )}
         <div class="home-bar"></div>
@@ -297,14 +326,17 @@ const statusCss = shotScreens.length
   .screen[data-active='gasvisor'] .scr-gas,
   .screen[data-active='solar'] .scr-solar,
   .screen[data-active='lokichat'] .scr-loki,
-  .screen[data-active='salah'] .scr-salah {
+  .screen[data-active='salah'] .scr-salah,
+  .screen[data-active='mangwao'] .scr-mangwao,
+  .screen[data-active='geomimic'] .scr-geo {
     opacity: 1;
     transform: none;
     filter: none;
   }
   .scr-shot { padding: 0; gap: 0; background: #fff; }
   .scr-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-  .status { transition: opacity 0.4s ease; }
+  .scr-bare { padding-top: 2.7em; background: #fafafa; }
+  .status { transition: opacity 0.4s ease, color 0.4s ease; }
   .s-label {
     font-family: var(--font-mono);
     font-size: 0.68em;
@@ -473,7 +505,31 @@ const statusCss = shotScreens.length
   .qibla i { width: 1.8em; height: 1.8em; border-radius: 9999px; border: 1.5px solid #3dffb5; position: relative; }
   .qibla i::after { content: ''; position: absolute; left: 50%; top: 10%; width: 2px; height: 40%; background: #3dffb5; transform-origin: bottom; transform: translateX(-50%) rotate(35deg); }
 
+  /* --- geomimic --- */
+  .scr-geo { background: #06201f; justify-content: flex-end; }
+  .g-map { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, #0f4642, #06201f 75%); overflow: hidden; }
+  .g-river { position: absolute; left: -20%; right: -20%; top: 20%; height: 4.5em; background: rgb(124 198 255 / 0.22); transform: rotate(-24deg); }
+  .g-road { position: absolute; background: rgb(255 255 255 / 0.09); }
+  .g1 { left: -10%; right: -10%; top: 52%; height: 0.9em; transform: rotate(14deg); }
+  .g2 { left: -10%; right: -10%; top: 38%; height: 0.5em; transform: rotate(-24deg); }
+  .g3 { top: -10%; bottom: -10%; left: 34%; width: 0.7em; transform: rotate(12deg); }
+  .g4 { top: -10%; bottom: -10%; left: 76%; width: 0.5em; transform: rotate(-16deg); }
+  .g-pin { position: absolute; left: 30%; top: 46%; width: 2.2em; height: 2.2em; margin: -2.2em 0 0 -1.1em; border-radius: 50% 50% 50% 0; background: #2dd4cf; transform: rotate(-45deg); box-shadow: 0 0 24px rgb(45 212 207 / 0.6); transition: left 2.4s cubic-bezier(0.5, 0, 0.2, 1) 0.5s, top 2.4s cubic-bezier(0.5, 0, 0.2, 1) 0.5s; }
+  .g-pin::after { content: ''; position: absolute; inset: 32%; border-radius: 9999px; background: #06201f; }
+  .screen[data-active='geomimic'] .g-pin { left: 66%; top: 34%; }
+  .g-search { position: absolute; top: 3.9em; left: 1.4em; right: 1.4em; padding: 0.95em 1.2em; border-radius: 9999px; background: #f4f7f6; color: #4a5a58; font-size: 0.75em; }
+  .g-joy { position: relative; align-self: flex-start; padding: 0.7em; border-radius: 1.2em; background: rgb(244 247 246 / 0.95); color: #0f4642; }
+  .g-joy em { display: block; font-style: normal; font-weight: 600; font-size: 0.7em; margin-bottom: 0.6em; }
+  .g-pad { display: grid; place-items: center; width: 6em; height: 6em; border-radius: 9999px; background: #cfeeea; }
+  .g-pad i { width: 2.4em; height: 2.4em; border-radius: 9999px; background: #0f766e; transition: transform 0.6s ease 0.4s; }
+  .screen[data-active='geomimic'] .g-pad i { transform: translate(1em, -1em); }
+  .g-card { position: relative; display: grid; gap: 0.3em; padding: 1em; border-radius: 1.4em; background: #f4f7f6; color: #10201f; }
+  .g-card em { font-style: normal; font-size: 0.7em; opacity: 0.65; }
+  .g-card b { font-size: 1.05em; }
+  .g-stop { margin-top: 0.5em; padding: 0.8em; border-radius: 9999px; background: #c62828; color: #fff; text-align: center; font-weight: 600; font-size: 0.8em; }
+
   @media (prefers-reduced-motion: reduce) {
+    .g-pin, .g-pad i,
     .scr, .val, .bar, .cyl-fill, .bars i, .msg, .me, .scr-salah .toast { transition: none !important; }
   }
 </style>

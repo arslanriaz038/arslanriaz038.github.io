@@ -18,6 +18,8 @@ interface Props {
 }
 const { p, next, index } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const realPhone = Boolean(p.shots && !p.drawnPhone);
+const [shotW, shotH] = p.shotSize ?? [1080, 2400];
 const pad = (n: number) => String(n).padStart(2, '0');
 
 const meta = [
@@ -50,25 +52,30 @@ const meta = [
             {p.link.label} <span aria-hidden="true">↗</span>
           </a>
         )}
+        {p.moreLinks && (
+          <p class="c-more mono" data-reveal>
+            {p.moreLinks.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} <span aria-hidden="true">↗</span></a>)}
+          </p>
+        )}
       </div>
       <div class="c-phone">
         <div class="c-glow" aria-hidden="true"></div>
-        <Phone screens={[p.screen]} active={p.screen} label={p.shots ? `${p.name} app screen` : `Illustration of the ${p.name} app`} />
-        <p class="mono note">{p.shots ? 'Real app screen' : 'Illustrative UI'}</p>
+        <Phone screens={[p.screen]} active={p.screen} label={realPhone ? `${p.name} app screen` : `Illustration of the ${p.name} app`} />
+        <p class="mono note">{realPhone ? 'Real app screen' : 'Illustrative UI'}</p>
       </div>
     </header>
 
     {p.shots && (
       <section class="c-shots" aria-label={`${p.name} screenshots`}>
         <div class="wrap shots-head">
-          <h2 class="mono k">Screens · from the store listing</h2>
+          <h2 class="mono k">{p.shotsTitle ?? 'Screens · from the store listing'}</h2>
           {p.link && <a href={p.link.href} class="mono shots-link" target="_blank" rel="noopener">{p.link.label} ↗</a>}
         </div>
         <ul class="shots" tabindex="0">
           {p.shots.map((s, i) => (
             <li>
               <figure>
-                <img src={base + s.src} alt={s.alt} width="1080" height="2400" loading="lazy" decoding="async" />
+                <img src={base + s.src} alt={s.alt} width={shotW} height={shotH} loading="lazy" decoding="async" />
                 <figcaption><span class="mono">{pad(i + 1)}</span> {s.alt}</figcaption>
               </figure>
             </li>
@@ -143,6 +150,8 @@ const meta = [
   .c-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem 2rem; margin: 0 0 2.5rem; max-width: 34rem; }
   .c-meta dt { color: var(--muted); margin-bottom: 0.3rem; }
   .c-meta dd { margin: 0; font-weight: 600; }
+  .c-more { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1.25rem 0 0; font-size: 0.8rem; color: var(--muted); }
+  .c-more a:hover { color: var(--fg); }
   .c-phone { position: relative; display: grid; place-items: center; }
   .c-phone :global(.phone-stage) { font-size: clamp(9px, 1vw, 14px); }
   .c-glow { position: absolute; width: 70%; aspect-ratio: 1; border-radius: 9999px; background: var(--pa); filter: blur(120px); opacity: 0.25; }

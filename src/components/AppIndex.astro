@@ -1,5 +1,5 @@
 ---
-import { otherApps } from '../data/site';
+import { featured, otherApps } from '../data/site';
 const filters = ['All', ...Array.from(new Set(otherApps.map((a) => a.industry)))];
 ---
 
@@ -24,7 +24,7 @@ const filters = ['All', ...Array.from(new Set(otherApps.map((a) => a.industry)))
     <ul class="rows">
       {otherApps.map((a, i) => (
         <li class="row" data-industry={a.industry} data-reveal>
-          <span class="r-no mono">{String(i + 7).padStart(2, '0')}</span>
+          <span class="r-no mono">{String(i + featured.length + 1).padStart(2, '0')}</span>
           <span class="r-name display">{a.name}</span>
           <span class="r-what">{a.what}</span>
           <span class="r-tag chip">{a.industry}</span>

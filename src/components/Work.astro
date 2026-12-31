@@ -6,7 +6,7 @@ const screens = featured.map((p) => p.screen);
 const pad = (n: number) => String(n).padStart(2, '0');
 // Swap the stage note to "Real app screen" while a project with real screenshots is showing.
 const realNoteCss = featured
-  .filter((p) => p.shots)
+  .filter((p) => p.shots && !p.drawnPhone)
   .map((p) => `.stage-sticky:has(.screen[data-active='${p.screen}']) .stage-note`)
   .join(',');
 ---
