@@ -1,6 +1,6 @@
 // Single source of content for the site.
-// Every fact here comes from Arslan's resume (Dec 2026). Do not add claims
-// that are not in the resume. Fields marked TODO are waiting on Arslan.
+// Facts come from Arslan's resume (Dec 2026), or from a project's own source code
+// and store listing where a comment says so. Do not add claims beyond those. Fields marked TODO are waiting on Arslan.
 
 export const profile = {
   name: 'Muhammad Arslan Riaz',
@@ -31,7 +31,7 @@ export const industries = [
   'Marketplaces', 'Healthcare', 'HRMS', 'E-commerce', 'Fintech', 'Wellness', 'AI', 'IoT',
 ];
 
-export type Screen = 'vacuul' | 'appless' | 'gasvisor' | 'solar' | 'lokichat' | 'salah';
+export type Screen = 'vacuul' | 'appless' | 'gasvisor' | 'solar' | 'lokichat' | 'salah' | 'mangwao' | 'geomimic';
 
 export interface CaseStudy {
   slug: string;
@@ -51,9 +51,14 @@ export interface CaseStudy {
   outcome?: string; // only filled when the resume or Arslan states it
   platforms?: string; // only when the resume states it
   link?: { label: string; href: string };
+  moreLinks?: { label: string; href: string }[]; // companion apps
   // Real app screens (paths under public/). When set, the phone shows the
   // first one instead of the illustration and the case page shows them all.
   shots?: { src: string; alt: string }[];
+  shotSize?: [number, number]; // pixels, default 1080 x 2400
+  shotsTitle?: string; // gallery heading, default says they come from the store listing
+  shotsLackStatusBar?: boolean; // keep the phone's drawn status bar above the shot
+  drawnPhone?: boolean; // keep the illustration on the phone even with shots
 }
 
 export const featured: CaseStudy[] = [
@@ -202,6 +207,90 @@ export const featured: CaseStudy[] = [
     role: ['Built and shipped it as an independent product'],
     stack: ['Android', 'Geofencing', 'Background Services', 'DND'],
     outcome: '500+ downloads',
+  },
+  {
+    // Facts from the Mangwao repository and its Google Play listings (Dec 2026).
+    slug: 'mangwao',
+    name: 'Mangwao',
+    kicker: 'Independent product · Food delivery',
+    oneLiner: 'A complete food delivery service: one app for customers, one for restaurants and one for riders.',
+    year: '2026',
+    context: 'Bitsyncr (independent)',
+    industry: 'Food delivery',
+    accent: '#ffb01f',
+    screen: 'mangwao',
+    platforms: 'Android · Web admin',
+    problem:
+      'Ordering food involves three people who never share a screen: the customer, the kitchen and the rider. Each one needs to know what is happening right now, and what to do next.',
+    hardPart:
+      'Keeping one order in step across three apps. Every status change follows a single set of rules, riders are assigned in turn, and the customer watches the rider arrive on a live map.',
+    architecture: [
+      { layer: 'Apps', detail: 'Customer, Store and Rider apps plus a web admin panel, in one Flutter workspace' },
+      { layer: 'Shared core', detail: 'One package for models, order rules, theme and data access' },
+      { layer: 'State', detail: 'Riverpod with repository interfaces, in demo and Firebase versions' },
+      { layer: 'Backend', detail: 'Firebase Auth, Firestore, Storage, Cloud Messaging and Cloud Functions' },
+      { layer: 'White label', detail: 'A brand file gives a restaurant its own app name, logo and colours' },
+    ],
+    role: ['Built and shipped it as an independent product', 'Customer, store and rider apps, admin panel and Firebase backend'],
+    stack: ['Flutter', 'Dart', 'Riverpod', 'go_router', 'Firebase', 'Cloud Functions', 'OpenStreetMap'],
+    outcome: 'Three apps live on Google Play',
+    link: { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.arslanriaz.food_delivery' },
+    moreLinks: [
+      { label: 'Mangwao Store', href: 'https://play.google.com/store/apps/details?id=com.arslanriaz.food_store' },
+      { label: 'Mangwao Rider', href: 'https://play.google.com/store/apps/details?id=com.arslanriaz.food_rider' },
+    ],
+    // Screens rendered from the app with its demo data.
+    shotsTitle: 'Screens · customer, store and rider apps',
+    shotSize: [1080, 2340],
+    shotsLackStatusBar: true,
+    shots: [
+      { src: 'work/mangwao/01.webp', alt: 'Customer: live map with the rider on the way and the arrival time' },
+      { src: 'work/mangwao/02.webp', alt: 'Customer: restaurants nearby, with search and categories' },
+      { src: 'work/mangwao/03.webp', alt: 'Customer: a restaurant menu with the cart ready' },
+      { src: 'work/mangwao/04.webp', alt: 'Customer: checkout with saved addresses and cash on delivery' },
+      { src: 'work/mangwao/05.webp', alt: 'Store: kitchen queue with ready times and assigned riders' },
+      { src: 'work/mangwao/06.webp', alt: 'Store: menu editor with sold-out switches' },
+      { src: 'work/mangwao/07.webp', alt: 'Rider: online switch and the current delivery' },
+      { src: 'work/mangwao/08.webp', alt: 'Rider: map to the customer with the cash to collect' },
+    ],
+  },
+  {
+    // Facts from the GeoMimic source code and its Google Play listing (Dec 2026).
+    slug: 'geomimic',
+    name: 'GeoMimic',
+    kicker: 'Independent product · Developer tool',
+    oneLiner: 'Put your phone anywhere on the map: a mock location tool for developers and testers.',
+    year: '2026',
+    context: 'Bitsyncr (independent)',
+    industry: 'Developer tools',
+    accent: '#2dd4cf',
+    screen: 'geomimic',
+    platforms: 'Android 8.0+',
+    problem:
+      'Testing how an app behaves in another city should not mean travelling there. Developers need to choose a position, move it around and return to the real one in a tap.',
+    hardPart:
+      'Holding a steady position while other apps are on screen. A foreground service keeps feeding Android’s location providers, and a floating joystick moves the point at walking to driving speed.',
+    architecture: [
+      { layer: 'UI', detail: 'Native Android in Java, with OpenStreetMap maps through osmdroid' },
+      { layer: 'Control', detail: 'Floating joystick, home screen widget and notification actions' },
+      { layer: 'Runtime', detail: 'Foreground service that publishes the chosen position' },
+      { layer: 'System', detail: 'Android’s official mock location setting: no root, and positions stay marked as mock' },
+      { layer: 'Data', detail: 'Saved places on the phone, with GPX import and export. No account, ads or analytics' },
+    ],
+    role: ['Built and shipped it as an independent product'],
+    stack: ['Android', 'Java', 'Foreground Service', 'osmdroid', 'OpenStreetMap', 'App Widget', 'GPX'],
+    outcome: 'Live on Google Play',
+    link: { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.bitsyncr.geomimic' },
+    // Screenshots from the app's public Google Play listing. They are 9:16, too
+    // short for the phone frame, so the phone keeps its illustration.
+    shotSize: [1080, 1920],
+    drawnPhone: true,
+    shots: [
+      { src: 'work/geomimic/01.webp', alt: 'Mock location running at the Eiffel Tower' },
+      { src: 'work/geomimic/02.webp', alt: 'Floating joystick moving the position at driving speed' },
+      { src: 'work/geomimic/03.webp', alt: 'A chosen point in Manhattan' },
+      { src: 'work/geomimic/04.webp', alt: 'Saved places' },
+    ],
   },
 ];
 
